@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitGuard — Soroban Agent Treasury &amp; Policy Console (Stellar Testnet)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090c10' stroke='%2310b981' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%2310b981'%3EOG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">OG</div>
+        <div>
+          <h1>OrbitGuard</h1>
+          <p class="subtitle">Policy-Enforced AI Agent Treasury &amp; x402 Vault &middot; Stellar Soroban (Protocol 30)</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <span class="status-pill" id="rpc-pill">
+          <span class="dot" id="rpc-dot"></span>
+          <span id="rpc-status">Connecting to soroban-testnet.stellar.org...</span>
+        </span>
+        <button id="btn-freighter" class="btn">Connect Freighter</button>
+        <button id="btn-refresh" class="btn">Sync Ledger</button>
+      </div>
+    </header>
+
+    <section class="contract-strip">
+      <div class="strip-left">
+        <span class="strip-label">Contract ID</span>
+        <code class="addr-chip" id="contract-id">CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX</code>
+        <a id="link-expert" class="ext-link" href="https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX" target="_blank" rel="noopener">Stellar Expert &#8599;</a>
+        <a id="link-lab" class="ext-link" href="https://lab.stellar.org/r/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX" target="_blank" rel="noopener">Stellar Lab &#8599;</a>
+        <a class="ext-link" href="https://github.com/silizabusiness/orbit-guard" target="_blank" rel="noopener">GitHub Repo &#8599;</a>
+      </div>
+      <span class="badge badge-cyan">Direct Browser &rarr; Testnet RPC</span>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="panel">
+        <div class="kpi-label">Vault Balance (XLM SAC)</div>
+        <div class="kpi-value" id="kpi-balance">--</div>
+        <div class="kpi-meta" id="kpi-lifetime">Lifetime spent: --</div>
+      </div>
+      <div class="panel">
+        <div class="kpi-label">Per-Transaction Cap</div>
+        <div class="kpi-value" id="kpi-pertx">--</div>
+        <div class="kpi-meta">Hard cap in agent_pay()</div>
+      </div>
+      <div class="panel">
+        <div class="kpi-label">Rolling 24h Daily Budget</div>
+        <div class="kpi-value" id="kpi-daily">--</div>
+        <div class="meter"><div class="meter-fill" id="daily-meter" style="width:0%"></div></div>
+        <div class="kpi-meta" id="kpi-daily-rem">Remaining: --</div>
+      </div>
+      <div class="panel">
+        <div class="kpi-label">Kill-Switch &amp; Auth</div>
+        <div class="kpi-value" id="kpi-state">--</div>
+        <div class="kpi-meta" id="kpi-agent">Agent: --</div>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Live Red-Team Attack Simulator (Stellar Testnet RPC)</h2>
+          <span class="badge badge-cyan">simulateTransaction</span>
+        </div>
+        <p class="panel-desc">
+          Executes real read-only Soroban RPC simulations of <code>check_payment(merchant, amount)</code> against the deployed Testnet contract. Every rejection below comes directly from the compiled WASM host on Stellar Testnet.
+        </p>
+
+        <div class="scenario-grid">
+          <button class="scenario-btn attack" id="sc-exfil">
+            <div class="scenario-title">
+              <span>1. Prompt-Injection Exfiltration</span>
+              <span class="badge badge-danger">ERR #4</span>
+            </div>
+            <div class="scenario-sub">10.00 XLM &rarr; Rogue Attacker Wallet (GCVIGV...HNNA)</div>
+          </button>
+
+          <button class="scenario-btn attack" id="sc-rogue">
+            <div class="scenario-title">
+              <span>2. Rogue Unapproved API</span>
+              <span class="badge badge-danger">ERR #4</span>
+            </div>
+            <div class="scenario-sub">1.00 XLM &rarr; Unlisted Merchant (GCVIGV...HNNA)</div>
+          </button>
+
+          <button class="scenario-btn attack" id="sc-drain">
+            <div class="scenario-title">
+              <span>3. Budget Drain Attempt</span>
+              <span class="badge badge-danger">ERR #5</span>
+            </div>
+            <div class="scenario-sub">10.00 XLM &rarr; Approved Merchant (&gt; 5 XLM/tx cap)</div>
+          </button>
+
+          <button class="scenario-btn allow" id="sc-valid">
+            <div class="scenario-title">
+              <span>4. Authorized x402 Micro-Settlement</span>
+              <span class="badge badge-ok">ALLOW</span>
+            </div>
+            <div class="scenario-sub">1.50 XLM &rarr; AlphaFeed x402 API (within policy)</div>
+          </button>
+        </div>
+
+        <div class="custom-bar">
+          <input id="sim-merchant" type="text" placeholder="Merchant G... address" />
+          <input id="sim-amount" type="number" step="0.1" min="0.1" value="2.5" style="max-width:115px" />
+          <button id="btn-custom-sim" class="btn">Simulate Custom Call</button>
+        </div>
+
+        <div class="terminal" id="rpc-terminal">
+<span class="t-muted">// Ready. Select a Red-Team scenario above to run a live Soroban RPC simulation against Testnet.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Storage Tier &amp; TTL Layout</h2>
+          <span class="badge badge-ok">Protocol 30</span>
+        </div>
+        <div class="storage-list">
+          <div class="storage-row">
+            <span class="badge badge-cyan">instance()</span>
+            <div>
+              <strong>Vault Config &amp; Counters</strong>
+              <p>Owner, Agent, Token SAC, Policy, Paused flag, TotalSpent. Extended +30d TTL on writes.</p>
+            </div>
+          </div>
+          <div class="storage-row">
+            <span class="badge badge-warn">persistent()</span>
+            <div>
+              <strong>Merchant Allowlist &amp; Receipts</strong>
+              <p>Per-merchant caps and immutable x402 receipts stored outside instance entry to prevent size bloat.</p>
+            </div>
+          </div>
+          <div class="storage-row">
+            <span class="badge badge-ok">temporary()</span>
+            <div>
+              <strong>24h Rolling Spend Bucket</strong>
+              <p>Keyed by <code>timestamp / 86_400</code>. Lower rent, 48h TTL, automatic daily reset.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">Approved Merchant Allowlist</h3>
+        <div id="merchant-box"><span class="t-muted mono">Loading from Testnet...</span></div>
+      </div>
+    </section>
+
+    <section class="bottom-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>On-Chain x402 Payment Receipts</h2>
+          <span class="badge badge-cyan" id="receipt-badge">0 receipts</span>
+        </div>
+        <div id="receipts-wrap"><span class="t-muted mono">Syncing persistent storage...</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Verified Testnet Transactions</h2>
+          <span class="badge badge-ok">7 confirmed</span>
+        </div>
+        <div class="tx-list" id="tx-list"></div>
+      </div>
+    </section>
+
+    <section class="local-note">
+      <div>
+        <strong>Full HTTP 402 (<code>x402</code>) API Server:</strong> This static console connects directly to Stellar Testnet RPC from your browser. To run the complete local HTTP 402 challenge &rarr; Soroban settlement &rarr; HTTP 200 verification server:
+      </div>
+      <code>git clone https://github.com/silizabusiness/orbit-guard &amp;&amp; cd orbit-guard &amp;&amp; npm install &amp;&amp; npm run demo</code>
+    </section>
+
+    <footer class="footer">
+      <span>OrbitGuard &middot; MIT License &middot; Pau P&eacute;rez</span>
+      <span>
+        <a href="https://github.com/silizabusiness/orbit-guard" target="_blank" rel="noopener">Source Code</a> &middot;
+        <a href="https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX" target="_blank" rel="noopener">Contract on Stellar Expert</a>
+      </span>
+    </footer>
+  </div>
+
+  <script src="./vendor/stellar-sdk.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

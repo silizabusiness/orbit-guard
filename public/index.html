@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrbitGuard — Policy-Enforced AI Agent Treasury on Stellar Soroban</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-orb">🛰️</div>
+        <div>
+          <h1>OrbitGuard</h1>
+          <p class="subtitle">Policy-Enforced AI Agent Treasury &amp; x402 Payment Vault · Stellar Soroban (Protocol 30)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="net-pill" class="pill pill-live">Connecting to Stellar Testnet…</span>
+        <button id="btn-freighter" class="btn btn-secondary">Connect Freighter / Varial</button>
+        <button id="btn-refresh" class="btn btn-ghost">↻ Refresh On-Chain</button>
+      </div>
+    </header>
+
+    <section class="contract-banner card">
+      <div>
+        <span class="label">Live Soroban Contract ID (Stellar Testnet)</span>
+        <div class="mono-row">
+          <code id="contract-id">Loading…</code>
+          <a id="link-expert" href="#" target="_blank" rel="noopener" class="chip-link">Stellar Expert ↗</a>
+          <a id="link-lab" href="#" target="_blank" rel="noopener" class="chip-link">Stellar Lab ↗</a>
+        </div>
+      </div>
+      <div class="mode-badge" id="signer-mode">Inspector Mode</div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="card kpi">
+        <span class="label">Vault Balance (XLM SAC)</span>
+        <div class="kpi-value" id="kpi-balance">—</div>
+        <span class="kpi-sub" id="kpi-total-spent">Total spent: —</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Per-Transaction Cap</span>
+        <div class="kpi-value" id="kpi-per-tx">—</div>
+        <span class="kpi-sub">Enforced atomically in Soroban</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Rolling 24h Daily Budget</span>
+        <div class="kpi-value" id="kpi-daily">—</div>
+        <div class="progress-track"><div class="progress-fill" id="daily-bar" style="width:0%"></div></div>
+        <span class="kpi-sub" id="kpi-daily-sub">Remaining: —</span>
+      </div>
+      <div class="card kpi">
+        <span class="label">Vault Security State</span>
+        <div class="kpi-value" id="kpi-state">—</div>
+        <button id="btn-pause" class="btn btn-danger btn-sm" style="margin-top:8px;display:none;">Toggle Kill-Switch</button>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>⚡ Live x402 Paid API &amp; Attack Lab</h2>
+          <span class="tag">Real Stellar Testnet RPC</span>
+        </div>
+        <p class="muted">Test how OrbitGuard lets an autonomous AI agent pay approved HTTP 402 (<code>x402</code>) APIs while blocking prompt-injection drains and unapproved merchants at the Soroban contract layer.</p>
+
+        <div class="action-grid">
+          <button id="btn-x402" class="btn btn-primary">
+            ▶ Run Live x402 Agent Flow (1.0 XLM)
+          </button>
+          <button id="btn-attack-rogue" class="btn btn-warn">
+            🛡 Simulate Rogue Merchant Drain (Error #4)
+          </button>
+          <button id="btn-attack-limit" class="btn btn-warn">
+            🛡 Simulate Prompt-Injection 10 XLM Drain (Error #5)
+          </button>
+        </div>
+
+        <div class="custom-sim">
+          <h3>Custom On-Chain Pre-Flight Check (<code>check_payment</code>)</h3>
+          <div class="form-row">
+            <input id="sim-merchant" type="text" placeholder="Merchant G... address" />
+            <input id="sim-amount" type="number" step="0.1" value="2.5" min="0.1" style="max-width:120px" />
+            <button id="btn-sim-custom" class="btn btn-secondary">Simulate on Testnet</button>
+          </div>
+        </div>
+
+        <div id="lab-output" class="console-box">
+          <div class="console-placeholder">Click any button above to run a live Stellar Testnet RPC call or x402 settlement…</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🏗️ Soroban Storage &amp; Guardrail Architecture</h2>
+          <span class="tag">3-Tier TTL</span>
+        </div>
+        <div class="tier-list">
+          <div class="tier">
+            <span class="tier-badge tier-inst">instance()</span>
+            <div>
+              <strong>Vault Config &amp; Global Counters</strong>
+              <p>Owner, Agent, Token SAC, Policy, Paused flag, TotalSpent. Extended +30d TTL on every write.</p>
+            </div>
+          </div>
+          <div class="tier">
+            <span class="tier-badge tier-pers">persistent()</span>
+            <div>
+              <strong>Merchant Allowlist &amp; Immutable Receipts</strong>
+              <p>Unbounded per-merchant caps &amp; x402 receipts stored separately so instance entry never bloats.</p>
+            </div>
+          </div>
+          <div class="tier">
+            <span class="tier-badge tier-temp">temporary()</span>
+            <div>
+              <strong>Rolling 24h Daily Spend Bucket</strong>
+              <p>Keyed by <code>ledger_timestamp / 86_400</code>. Lower rent and auto-expires after 48h—zero state bloat.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:18px;">Approved Merchants (On-Chain Allowlist)</h3>
+        <div id="merchants-list" class="mini-list">Loading…</div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2>🧾 Live Immutable On-Chain Receipts</h2>
+          <span class="tag" id="receipt-count-tag">0 receipts</span>
+        </div>
+        <div id="receipts-table" class="table-wrap">Loading…</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>🔗 Verified Testnet Deployment &amp; Proof TXs</h2>
+          <span class="tag">Stellar Expert</span>
+        </div>
+        <div id="tx-list" class="tx-list">Loading…</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Built for <strong>Stellar Hacks: Full Orbit</strong> (DoraHacks) by <strong>Pau Pérez</strong> · MIT Open Source · Zero Secrets Committed
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

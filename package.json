@@ -1,0 +1,19 @@
+{
+  "name": "orbit-guard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "OrbitGuard — Policy-Enforced AI Agent Treasury & x402 Payment Vault on Stellar Soroban (Protocol 30)",
+  "author": "Pau Pérez <Silizabusiness@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "demo": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "test:e2e": "node scripts/verify-e2e.mjs",
+    "test:contract": "cd contracts/orbit-guard && cargo test",
+    "build:contract": "cd contracts/orbit-guard && stellar contract build"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^14.0.0"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "network": "Stellar Testnet (Protocol 30)",
+  "deployedAtUtc": "2026-12-27T15:54:00Z",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "contractId": "CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX",
+  "wasmHash": "c40a6976259c00664bbd7e5b875b57d56fba52f5e72c0c5f6e1f0c1061cd13ea",
+  "wasmSizeBytes": 15213,
+  "tokenId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "tokenSymbol": "XLM (Native SAC)",
+  "accounts": {
+    "owner": "GAWXDQEP6ZOSSLDJJHW22BAQ4PR66V3VXOEEPB3TFBRRUVYI7RALK3YV",
+    "agent": "GCJ4K32ASAOCNMSZLNI63L4FIN22FSEYKUXLHJX4Y4ZY6DI5F6YOODYV",
+    "approvedMerchant": "GD4LC7JTKJKBVBW53CMVP54K76HQNROU74V2UIPNI5BLCYXK5DCMYRL7",
+    "rogueMerchant": "GCVIGVI77QDIDIWVBILDKYENPR2BYE7WW2MF6CEC75ZQRCM5CTIIHNNA"
+  },
+  "explorerLinks": {
+    "contractStellarExpert": "https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX",
+    "contractStellarLab": "https://lab.stellar.org/r/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX"
+  },
+  "verifiedTransactions": [
+    {
+      "label": "Upload OrbitGuard WASM",
+      "hash": "e7470adc6c4c1f9c9c9af16984d0a10a9e247aee1ab4eaa5ac8f891aaa0407c0",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e7470adc6c4c1f9c9c9af16984d0a10a9e247aee1ab4eaa5ac8f891aaa0407c0"
+    },
+    {
+      "label": "Deploy Contract (__constructor: 5 XLM/tx, 15 XLM/day)",
+      "hash": "b9b1b252c8bf5d8d320669a0c3298f3580f70188f9e0eb32828a1acb914915aa",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b9b1b252c8bf5d8d320669a0c3298f3580f70188f9e0eb32828a1acb914915aa"
+    },
+    {
+      "label": "Owner Deposit (250 XLM)",
+      "hash": "7cadf0633870123e947a2441d5a2eaf1592b81bf53d8589e5ddadd1a3ddfd334",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7cadf0633870123e947a2441d5a2eaf1592b81bf53d8589e5ddadd1a3ddfd334"
+    },
+    {
+      "label": "Approve Merchant (AlphaFeed x402 Market API, 100 XLM cap)",
+      "hash": "00aacfaaf3863cb81c74aaea5eb06988edde4867eba825e055a0b0c979c6e1b7",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/00aacfaaf3863cb81c74aaea5eb06988edde4867eba825e055a0b0c979c6e1b7"
+    },
+    {
+      "label": "Agent Pay #1 (1.5 XLM -> x402:/api/v1/stellar-alpha)",
+      "hash": "9c7f31cc83f7fec8700483f00d6648678a1c531e63548bcfaa05a2c46d1b9c7f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9c7f31cc83f7fec8700483f00d6648678a1c531e63548bcfaa05a2c46d1b9c7f"
+    },
+    {
+      "label": "Agent Pay #2 (2.0 XLM -> x402:/api/v1/oracle-snapshot)",
+      "hash": "be854742794f14cbcd2971be276ce6bfcc8cde14625a0818fe4bb4599b5c016f",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/be854742794f14cbcd2971be276ce6bfcc8cde14625a0818fe4bb4599b5c016f"
+    },
+    {
+      "label": "Agent Pay #3 — Live E2E x402 API Settlement (1.0 XLM -> x402:/api/v1/stellar-alpha)",
+      "hash": "90bb2742083fc471a5ae0395265dcf6cdff4ed3dce90652fdd218f78cdfec84e",
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/90bb2742083fc471a5ae0395265dcf6cdff4ed3dce90652fdd218f78cdfec84e"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Dependencies & build artifacts
+node_modules/
+contracts/orbit-guard/target/
+*.log
+
+# Local secrets — NEVER commit private keys
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/

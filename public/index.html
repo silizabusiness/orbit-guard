@@ -3,154 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrbitGuard — Policy-Enforced AI Agent Treasury on Stellar Soroban</title>
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <title>OrbitGuard v2.0 — Soroban AI Agent Treasury, MCP &amp; x402 Console</title>
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="container">
+  <div class="shell">
     <header class="topbar">
       <div class="brand">
-        <img class="logo-orb" src="/logo.png" width="52" height="52" alt="OrbitGuard logo" />
+        <div class="brand-mark-wrap">
+          <img class="brand-mark" src="./logo.png" width="52" height="52" alt="OrbitGuard 3D Titanium Logo" />
+        </div>
         <div>
-          <div class="brand-kicker">Stellar Hacks: Full Orbit · Soroban Protocol 30</div>
+          <div class="brand-kicker">Stellar Hacks: Full Orbit &middot; Soroban Protocol 30</div>
           <h1>OrbitGuard</h1>
-          <p class="subtitle">Policy-Enforced AI Agent Treasury &amp; x402 Payment Vault · Stellar Soroban (Protocol 30)</p>
+          <p class="subtitle">Policy-Enforced AI Agent Treasury, MCP Metered Tools &amp; Anti-Replay x402 Vault</p>
         </div>
       </div>
-      <div class="header-actions">
-        <span id="net-pill" class="pill pill-live">Connecting to Stellar Testnet…</span>
-        <button id="btn-freighter" class="btn btn-secondary">Connect Freighter / Varial</button>
-        <button id="btn-refresh" class="btn btn-ghost">Refresh On-Chain</button>
+      <div class="topbar-controls">
+        <span class="status-pill" id="rpc-pill">
+          <span class="dot" id="rpc-dot"></span>
+          <span id="rpc-status">Connecting to Stellar Testnet...</span>
+        </span>
+        <button id="btn-freighter" class="btn btn-accent">Connect Freighter / Varial</button>
+        <button id="btn-refresh" class="btn">Sync Ledger</button>
       </div>
     </header>
 
-    <section class="contract-banner card">
-      <div>
-        <span class="label">Live Soroban Contract ID (Stellar Testnet)</span>
-        <div class="mono-row">
-          <code id="contract-id">Loading…</code>
-          <a id="link-expert" href="#" target="_blank" rel="noopener" class="chip-link">Stellar Expert ↗</a>
-          <a id="link-lab" href="#" target="_blank" rel="noopener" class="chip-link">Stellar Lab ↗</a>
-        </div>
+    <section class="contract-strip">
+      <div class="strip-left">
+        <span class="strip-label">Contract ID</span>
+        <code class="addr-chip" id="contract-id">CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX</code>
+        <button id="btn-copy-contract" class="btn" style="padding:4px 9px;font-size:0.72rem;">Copy</button>
+        <a id="link-expert" class="ext-link" href="https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX" target="_blank" rel="noopener">Stellar Expert &#8599;</a>
+        <a id="link-lab" class="ext-link" href="https://lab.stellar.org/r/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX" target="_blank" rel="noopener">Stellar Lab &#8599;</a>
+        <a class="ext-link" href="https://github.com/silizabusiness/orbit-guard" target="_blank" rel="noopener">GitHub Repo &#8599;</a>
       </div>
-      <div class="mode-badge" id="signer-mode">Inspector Mode</div>
+      <span class="badge badge-cyan" id="mode-badge">Direct Browser &rarr; Testnet RPC</span>
     </section>
 
     <section class="kpi-grid">
-      <div class="card kpi">
-        <span class="label">Vault Balance (XLM SAC)</span>
-        <div class="kpi-value" id="kpi-balance">—</div>
-        <span class="kpi-sub" id="kpi-total-spent">Total spent: —</span>
+      <div class="panel">
+        <div class="kpi-label">Vault Balance (XLM SAC)</div>
+        <div class="kpi-value" id="kpi-balance">--</div>
+        <div class="kpi-meta" id="kpi-lifetime">Lifetime spent: --</div>
       </div>
-      <div class="card kpi">
-        <span class="label">Per-Transaction Cap</span>
-        <div class="kpi-value" id="kpi-per-tx">—</div>
-        <span class="kpi-sub">Enforced atomically in Soroban</span>
+      <div class="panel">
+        <div class="kpi-label">Per-Transaction Cap</div>
+        <div class="kpi-value" id="kpi-pertx">--</div>
+        <div class="kpi-meta">Hard cap in <code>agent_pay()</code></div>
       </div>
-      <div class="card kpi">
-        <span class="label">Rolling 24h Daily Budget</span>
-        <div class="kpi-value" id="kpi-daily">—</div>
-        <div class="progress-track"><div class="progress-fill" id="daily-bar" style="width:0%"></div></div>
-        <span class="kpi-sub" id="kpi-daily-sub">Remaining: —</span>
+      <div class="panel">
+        <div class="kpi-label">Rolling 24h Daily Budget</div>
+        <div class="kpi-value" id="kpi-daily">--</div>
+        <div class="meter"><div class="meter-fill" id="daily-meter" style="width:0%"></div></div>
+        <div class="kpi-meta" id="kpi-daily-rem">Remaining: --</div>
       </div>
-      <div class="card kpi">
-        <span class="label">Vault Security State</span>
-        <div class="kpi-value" id="kpi-state">—</div>
-        <button id="btn-pause" class="btn btn-danger btn-sm" style="margin-top:8px;display:none;">Toggle Kill-Switch</button>
+      <div class="panel">
+        <div class="kpi-label">Kill-Switch &amp; Auth</div>
+        <div class="kpi-value" id="kpi-state">--</div>
+        <div class="kpi-meta" id="kpi-agent">Agent: --</div>
       </div>
     </section>
 
-    <section class="two-col">
-      <div class="card">
-        <div class="card-head">
-          <h2>Live x402 Paid API &amp; Attack Lab</h2>
-          <span class="tag">Real Stellar Testnet RPC</span>
+    <section class="main-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Live Red-Team Attack Simulator (Stellar Testnet RPC)</h2>
+          <span class="badge badge-cyan">simulateTransaction</span>
         </div>
-        <p class="muted">Test how OrbitGuard lets an autonomous AI agent pay approved HTTP 402 (<code>x402</code>) APIs while blocking prompt-injection drains and unapproved merchants at the Soroban contract layer.</p>
+        <p class="panel-desc">
+          Executes real read-only Soroban RPC simulations against the deployed Testnet WASM contract. Every rejection below is returned directly by the Soroban host.
+        </p>
 
-        <div class="action-grid">
-          <button id="btn-x402" class="btn btn-primary">
-            Run Live x402 Agent Flow (1.0 XLM)
+        <div class="scenario-grid">
+          <button class="scenario-btn attack" id="sc-unapproved">
+            <div class="scenario-title">
+              <span>1. Unapproved Merchant</span>
+              <span class="badge badge-danger">ERR #4</span>
+            </div>
+            <div class="scenario-sub">10.00 XLM &rarr; Rogue Wallet (GCVIGV...HNNA)</div>
           </button>
-          <button id="btn-attack-rogue" class="btn btn-warn">
-            Simulate Rogue Merchant Drain (Error #4)
+
+          <button class="scenario-btn attack" id="sc-pertx">
+            <div class="scenario-title">
+              <span>2. Single-TX Spend Cap</span>
+              <span class="badge badge-danger">ERR #5</span>
+            </div>
+            <div class="scenario-sub">10.00 XLM &rarr; AlphaFeed (&gt; 5.00 XLM/tx cap)</div>
           </button>
-          <button id="btn-attack-limit" class="btn btn-warn">
-            Simulate Prompt-Injection 10 XLM Drain (Error #5)
+
+          <button class="scenario-btn warn" id="sc-daily">
+            <div class="scenario-title">
+              <span>3. Daily Budget Exhaustion</span>
+              <span class="badge badge-warn">ERR #6</span>
+            </div>
+            <div class="scenario-sub" id="sc-daily-sub">Tests 24h rolling cap in temporary() storage</div>
+          </button>
+
+          <button class="scenario-btn attack" id="sc-killswitch">
+            <div class="scenario-title">
+              <span>4. Emergency Kill-Switch Auth</span>
+              <span class="badge badge-danger">ERR #3 / AUTH</span>
+            </div>
+            <div class="scenario-sub">Non-owner pause attempt &amp; VaultPaused guard</div>
+          </button>
+
+          <button class="scenario-btn allow full-span" id="sc-valid">
+            <div class="scenario-title">
+              <span>5. Authorized x402 Micro-Settlement (Happy Path)</span>
+              <span class="badge badge-ok">ALLOW</span>
+            </div>
+            <div class="scenario-sub">1.50 XLM &rarr; AlphaFeed x402 Market API (passes allowlist, per-tx, 24h budget &amp; balance)</div>
           </button>
         </div>
 
-        <div class="custom-sim">
-          <h3>Custom On-Chain Pre-Flight Check (<code>check_payment</code>)</h3>
-          <div class="form-row">
-            <input id="sim-merchant" type="text" placeholder="Merchant G... address" />
-            <input id="sim-amount" type="number" step="0.1" value="2.5" min="0.1" style="max-width:120px" />
-            <button id="btn-sim-custom" class="btn btn-secondary">Simulate on Testnet</button>
-          </div>
+        <div class="custom-bar">
+          <input id="sim-merchant" type="text" placeholder="Merchant G... address" />
+          <input id="sim-amount" type="number" step="0.1" min="0.1" value="2.5" style="max-width:115px" />
+          <button id="btn-custom-sim" class="btn">Simulate Custom Call</button>
         </div>
 
-        <div id="lab-output" class="console-box">
-          <div class="console-placeholder">Click any button above to run a live Stellar Testnet RPC call or x402 settlement…</div>
-        </div>
+        <div class="terminal" id="rpc-terminal"><span class="t-muted">// Ready. Select any of the 5 live Soroban Testnet scenarios above.</span></div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <h2>Soroban Storage &amp; Guardrail Architecture</h2>
-          <span class="tag">3-Tier TTL</span>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Cryptographic x402 Anti-Replay Verifier</h2>
+          <span class="badge badge-ok" id="replay-badge">0 redeemed</span>
         </div>
-        <div class="tier-list">
-          <div class="tier">
-            <span class="tier-badge tier-inst">instance()</span>
+        <p class="panel-desc">
+          Inspects Stellar Testnet TX envelopes &amp; decoded contract events (<code>agent_paid</code> + SEP-41 <code>transfer</code>). Rejects deposit TXs with <strong>HTTP 403</strong> and duplicate replays with <strong>HTTP 409</strong>.
+        </p>
+
+        <div class="preset-row">
+          <button class="preset-btn" id="preset-valid">Valid Pay TX (9c7f31cc&hellip;)</button>
+          <button class="preset-btn" id="preset-deposit">Owner Deposit TX (7cadf063&hellip;)</button>
+          <button class="preset-btn" id="preset-wrong-res">Wrong Resource TX (be854742&hellip;)</button>
+        </div>
+
+        <div class="verify-bar">
+          <input id="verify-tx-input" type="text" placeholder="64-hex Stellar Testnet TX hash" value="9c7f31cc83f7fec8700483f00d6648678a1c531e63548bcfaa05a2c46d1b9c7f" />
+          <button id="btn-verify-tx" class="btn btn-accent">Verify &amp; Redeem</button>
+        </div>
+
+        <div class="terminal" id="verify-terminal" style="min-height:118px;max-height:190px;"><span class="t-muted">// Click "Verify &amp; Redeem" twice on 9c7f31cc... to watch HTTP 200 Unlock -&gt; HTTP 409 Replay Blocked, or test 7cadf063... for HTTP 403 Deposit Rejection.</span></div>
+
+        <div class="mcp-divider">
+          <div class="panel-head">
+            <h2>MCP Metered Agent Tools</h2>
+            <button id="btn-mcp-quote" class="btn" style="padding:5px 10px;font-size:0.74rem;">Fetch Live x402 Quote</button>
+          </div>
+          <div class="mcp-list" id="mcp-list">
+            <div class="mcp-item"><span class="mcp-item-name">orbitguard_get_vault_status</span><span class="badge badge-cyan">FREE</span></div>
+            <div class="mcp-item"><span class="mcp-item-name">orbitguard_preflight_check</span><span class="badge badge-cyan">FREE</span></div>
+            <div class="mcp-item"><span class="mcp-item-name">orbitguard_x402_quote</span><span class="badge badge-cyan">FREE</span></div>
+            <div class="mcp-item"><span class="mcp-item-name">orbitguard_fetch_stellar_alpha</span><span class="badge badge-ok">1.0 XLM &middot; x402</span></div>
+            <div class="mcp-item"><span class="mcp-item-name">orbitguard_verify_payment_tx</span><span class="badge badge-cyan">FREE</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mid-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Soroban Storage Tier &amp; TTL Layout</h2>
+          <span class="badge badge-ok">Protocol 30</span>
+        </div>
+        <div class="storage-list">
+          <div class="storage-row">
+            <span class="badge badge-cyan">instance()</span>
             <div>
               <strong>Vault Config &amp; Global Counters</strong>
-              <p>Owner, Agent, Token SAC, Policy, Paused flag, TotalSpent. Extended +30d TTL on every write.</p>
+              <p>Owner, Agent, Token SAC, Policy, Paused flag, TotalSpent. Extended +30d TTL on writes.</p>
             </div>
           </div>
-          <div class="tier">
-            <span class="tier-badge tier-pers">persistent()</span>
+          <div class="storage-row">
+            <span class="badge badge-warn">persistent()</span>
             <div>
               <strong>Merchant Allowlist &amp; Immutable Receipts</strong>
-              <p>Unbounded per-merchant caps &amp; x402 receipts stored separately so instance entry never bloats.</p>
+              <p>Per-merchant lifetime caps and x402 payment receipts stored outside instance entry.</p>
             </div>
           </div>
-          <div class="tier">
-            <span class="tier-badge tier-temp">temporary()</span>
+          <div class="storage-row">
+            <span class="badge badge-ok">temporary()</span>
             <div>
-              <strong>Rolling 24h Daily Spend Bucket</strong>
-              <p>Keyed by <code>ledger_timestamp / 86_400</code>. Lower rent and auto-expires after 48h—zero state bloat.</p>
+              <strong>24h Rolling Spend Bucket</strong>
+              <p>Keyed by <code>timestamp / 86_400</code>. Lower rent, 48h TTL, automatic daily reset.</p>
             </div>
           </div>
         </div>
+      </div>
 
-        <h3 style="margin-top:18px;">Approved Merchants (On-Chain Allowlist)</h3>
-        <div id="merchants-list" class="mini-list">Loading…</div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Approved Merchant Allowlist</h2>
+          <span class="badge badge-ok">On-Chain Persistent</span>
+        </div>
+        <div id="merchant-box"><span class="t-muted mono">Loading from Stellar Testnet...</span></div>
       </div>
     </section>
 
-    <section class="two-col">
-      <div class="card">
-        <div class="card-head">
-          <h2>Live Immutable On-Chain Receipts</h2>
-          <span class="tag" id="receipt-count-tag">0 receipts</span>
+    <section class="bottom-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>On-Chain x402 Payment Receipts</h2>
+          <span class="badge badge-cyan" id="receipt-badge">0 receipts</span>
         </div>
-        <div id="receipts-table" class="table-wrap">Loading…</div>
+        <div id="receipts-wrap"><span class="t-muted mono">Syncing persistent storage...</span></div>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <h2>Verified Testnet Deployment &amp; Proof TXs</h2>
-          <span class="tag">Stellar Expert</span>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Verified Testnet Transactions</h2>
+          <span class="badge badge-ok">7 confirmed</span>
         </div>
-        <div id="tx-list" class="tx-list">Loading…</div>
+        <div class="tx-list" id="tx-list"></div>
       </div>
+    </section>
+
+    <section class="local-note">
+      <div>
+        <strong>One-Command Local x402 + MCP Server:</strong> This exact console runs both live on GitHub Pages and locally with persistent anti-replay storage &amp; MCP tool endpoints:
+      </div>
+      <code>git clone https://github.com/silizabusiness/orbit-guard &amp;&amp; cd orbit-guard &amp;&amp; npm ci &amp;&amp; npm run demo</code>
     </section>
 
     <footer class="footer">
-      Built for <strong>Stellar Hacks: Full Orbit</strong> (DoraHacks) by <strong>Pau Pérez</strong> · MIT Open Source · Zero Secrets Committed
+      <span>OrbitGuard v2.0 &middot; MIT License &middot; Pau P&eacute;rez</span>
+      <span>
+        <a href="https://github.com/silizabusiness/orbit-guard" target="_blank" rel="noopener">Source Code</a> &middot;
+        <a href="https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX" target="_blank" rel="noopener">Contract on Stellar Expert</a>
+      </span>
     </footer>
   </div>
-  <script src="/app.js"></script>
+
+  <script src="./vendor/stellar-sdk.min.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

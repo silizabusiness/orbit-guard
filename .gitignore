@@ -12,3 +12,6 @@ contracts/orbit-guard/target/
 .DS_Store
 .vscode/
 .idea/
+.orbitguard-replay-store.json
+*.tmp
+profile-assets/*.mp4

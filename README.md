@@ -2,12 +2,17 @@
 
 ![OrbitGuard](docs/profile/orbitguard-banner.png)
 
+[![Stellar Testnet](https://img.shields.io/badge/Stellar_Testnet-Soroban_Protocol_30-7dd3fc?style=flat-square)](https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
+[![Tests](https://img.shields.io/badge/Soroban_tests-14%2F14_passing-7dd3fc?style=flat-square)](#run-test-suites)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-38bdf8?style=flat-square)](https://silizabusiness.github.io/orbit-guard/)
+
 Policy-enforced treasury vault and HTTP 402 (`x402`) payment guardrail for autonomous AI agents on **Stellar Soroban (Protocol 30)**.
 
 - **Live Testnet Console (GitHub Pages):** https://silizabusiness.github.io/orbit-guard/
 - **Deployed Contract (Stellar Testnet):** [`CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX`](https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
 - **Stellar Lab Inspector:** [Inspect ABI & State](https://lab.stellar.org/r/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
 - **Demo Video (90 s, narrated, 720p):** [orbitguard-demo.mp4 (GitHub Release v1.0.0)](https://github.com/silizabusiness/orbit-guard/releases/download/v1.0.0/orbitguard-demo.mp4)
+- **Pitch Deck (PDF):** [`docs/profile/orbitguard-pitch-deck.pdf`](docs/profile/orbitguard-pitch-deck.pdf)
 
 ---
 
@@ -22,6 +27,23 @@ OrbitGuard separates **custody** from **execution** at the Soroban contract laye
 - **Merchant allowlist & per-merchant caps** — stored in `persistent()` storage so unbounded merchant entries never bloat the contract instance (`Error #4`, `Error #7`).
 - **Owner kill-switch & key rotation** — `set_paused(true)` halts agent payments in one ledger; `rotate_agent()` swaps keys without moving funds; `withdraw()` recovers remaining balance at any time.
 - **Immutable x402 receipts** — every `agent_pay()` persists a `PaymentReceipt` binding `merchant`, `amount`, `resource`, and `timestamp` and emits typed `#[contractevent]` logs verifiable by any HTTP 402 server.
+
+---
+
+## What Makes OrbitGuard Different
+
+Most agent-wallet demos stop at a spending key held by the agent, or at an off-chain policy the agent is trusted to obey. OrbitGuard puts the policy in the Soroban contract, so a compromised or confused agent cannot talk its way past it.
+
+| | Raw agent key | Off-chain policy | OrbitGuard |
+|---|---|---|---|
+| Where the limit is enforced | Nowhere | The agent's own runtime | The deployed Soroban contract |
+| Prompt injection changes the recipient | Payment leaves | Depends on the runtime | Reverts unless the merchant is allowlisted (`Error #4`) |
+| One oversized payment | Full balance can leave | Depends on the runtime | Reverts above `max_per_tx` (`Error #5`) |
+| Retry loop over a day | Unbounded | Depends on the runtime | Rolling 24h `daily_limit` (`Error #6`) |
+| Compromised agent key | Treasury lost | Depends on custody | Owner pauses or rotates the agent; loss is bounded by the remaining daily budget |
+| Proof of payment for an HTTP 402 server | Client claim | Client claim | On-chain `PaymentReceipt` binding merchant, amount, and resource |
+
+The public console exercises those rules with read-only `simulateTransaction` calls against the live Testnet contract, and the repository links the deployment and payment transactions on Stellar Expert.
 
 ---
 

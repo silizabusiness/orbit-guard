@@ -32,7 +32,7 @@ body {
 .brand { display: flex; align-items: center; gap: 14px; }
 .logo-orb {
   width: 52px; height: 52px; border-radius: 14px; display: block;
-  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.22);
+  box-shadow: 0 6px 22px rgba(111, 211, 234, 0.16);
 }
 .brand-kicker {
   color: #6ee7b7; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.09em;

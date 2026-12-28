@@ -63,7 +63,7 @@ body {
   height: 52px;
   border-radius: 14px;
   display: block;
-  box-shadow: 0 6px 22px rgba(16, 185, 129, 0.22);
+  box-shadow: 0 6px 22px rgba(111, 211, 234, 0.16);
   font-family: var(--mono);
   font-weight: 700;
   font-size: 0.9rem;

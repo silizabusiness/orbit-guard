@@ -1,5 +1,7 @@
 # OrbitGuard
 
+![OrbitGuard](docs/profile/orbitguard-banner.png)
+
 Policy-enforced treasury vault and HTTP 402 (`x402`) payment guardrail for autonomous AI agents on **Stellar Soroban (Protocol 30)**.
 
 - **Live Testnet Console (GitHub Pages):** https://silizabusiness.github.io/orbit-guard/
@@ -27,9 +29,9 @@ OrbitGuard separates **custody** from **execution** at the Soroban contract laye
 
 The public demo at [silizabusiness.github.io/orbit-guard](https://silizabusiness.github.io/orbit-guard/) connects directly from the browser to `https://soroban-testnet.stellar.org` (no backend required) to read live vault state and run real `simulateTransaction` calls against the deployed contract.
 
-![OrbitGuard Live Console](docs/screenshots/dashboard-live.png)
+![OrbitGuard red-team block](docs/profile/orbitguard-screen-1.png)
 
-![OrbitGuard Red-Team Attack Simulator Blocking Exfiltration](docs/screenshots/redteam-blocked.png)
+![OrbitGuard on-chain x402 receipts](docs/profile/orbitguard-screen-2.png)
 
 ---
 

@@ -21,7 +21,7 @@ async function loadVault() {
     $("link-expert").href = data.explorerUrl;
     $("link-lab").href = data.labUrl;
     $("signer-mode").textContent = data.hasAgentSigner
-      ? "🟢 Live Testnet Signer Active"
+      ? "Live Testnet Signer Active"
       : "👁 Read-Only Live Inspector";
 
     $("kpi-balance").textContent = fmtXlm(data.status.balance);
@@ -36,12 +36,12 @@ async function loadVault() {
     $("kpi-daily-sub").textContent = `Remaining today: ${fmtXlm(data.status.daily_remaining)} (${pct}% used)`;
 
     $("kpi-state").innerHTML = data.status.paused
-      ? '<span class="res-err">⛔ PAUSED</span>'
-      : '<span class="res-ok">✅ ACTIVE</span>';
+      ? '<span class="res-err">PAUSED</span>'
+      : '<span class="res-ok">ACTIVE</span>';
 
     if (data.hasOwnerSigner) {
       $("btn-pause").style.display = "inline-block";
-      $("btn-pause").textContent = data.status.paused ? "▶ Unpause Vault" : "⛔ Trigger Kill-Switch";
+      $("btn-pause").textContent = data.status.paused ? "Unpause Vault" : "Trigger Kill-Switch";
     }
 
     if (!$("sim-merchant").value && data.merchants[0]) {
@@ -109,11 +109,11 @@ async function runSimulate(merchant, amountStroops, title) {
   const data = await res.json();
   if (data.allowed) {
     logHtml(
-      `<div class="res-ok">✅ POLICY PASSED ON-CHAIN (${title})</div>\nMerchant: ${data.merchant}\nAmount  : ${data.amountXlm} XLM\nDetails : ${data.reason}`
+      `<div class="res-ok">POLICY PASSED ON-CHAIN (${title})</div>\nMerchant: ${data.merchant}\nAmount  : ${data.amountXlm} XLM\nDetails : ${data.reason}`
     );
   } else {
     logHtml(
-      `<div class="res-err">🛡 BLOCKED BY SOROBAN CONTRACT (${title})</div>\nError Code: #${data.error?.code ?? "?"} (${data.error?.name})\nReason    : ${data.error?.message}\nMerchant  : ${data.merchant}\nAmount    : ${data.amountXlm} XLM`
+      `<div class="res-err">BLOCKED BY SOROBAN CONTRACT (${title})</div>\nError Code: #${data.error?.code ?? "?"} (${data.error?.name})\nReason    : ${data.error?.message}\nMerchant  : ${data.merchant}\nAmount    : ${data.amountXlm} XLM`
     );
   }
 }
@@ -125,7 +125,7 @@ $("btn-x402").addEventListener("click", async () => {
     const res = await fetch("/api/demo/x402-run", { method: "POST" });
     const data = await res.json();
     const lines = (data.steps || []).map((s) => {
-      const link = s.explorerUrl ? `\n   🔗 <a href="${s.explorerUrl}" target="_blank" style="color:#38bdf8">${s.explorerUrl}</a>` : "";
+      const link = s.explorerUrl ? `\n   <a href="${s.explorerUrl}" target="_blank" style="color:#38bdf8">${s.explorerUrl}</a>` : "";
       return `<strong>Step ${s.step} [HTTP ${s.httpStatus || "TX"}]:</strong> ${s.action}\n   → ${s.summary}${link}`;
     });
     const last = data.steps?.[data.steps.length - 1]?.unlockedData;
@@ -167,7 +167,7 @@ $("btn-pause").addEventListener("click", async () => {
   });
   const data = await res.json();
   if (res.ok) {
-    logHtml(`<div class="res-ok">✅ Vault ${next ? "PAUSED" : "RESUMED"} on-chain!</div>\nTX: <a href="${data.tx.explorerUrl}" target="_blank" style="color:#38bdf8">${data.tx.hash}</a>`);
+    logHtml(`<div class="res-ok">Vault ${next ? "PAUSED" : "RESUMED"} on-chain!</div>\nTX: <a href="${data.tx.explorerUrl}" target="_blank" style="color:#38bdf8">${data.tx.hash}</a>`);
     await loadVault();
   } else {
     logHtml(`<div class="res-err">${data.error}</div>`);

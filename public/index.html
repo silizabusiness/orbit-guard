@@ -4,14 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OrbitGuard — Policy-Enforced AI Agent Treasury on Stellar Soroban</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <div class="logo-orb">🛰️</div>
+        <img class="logo-orb" src="/logo.svg" width="52" height="52" alt="OrbitGuard logo" />
         <div>
+          <div class="brand-kicker">Stellar Hacks: Full Orbit · Soroban Protocol 30</div>
           <h1>OrbitGuard</h1>
           <p class="subtitle">Policy-Enforced AI Agent Treasury &amp; x402 Payment Vault · Stellar Soroban (Protocol 30)</p>
         </div>
@@ -19,7 +21,7 @@
       <div class="header-actions">
         <span id="net-pill" class="pill pill-live">Connecting to Stellar Testnet…</span>
         <button id="btn-freighter" class="btn btn-secondary">Connect Freighter / Varial</button>
-        <button id="btn-refresh" class="btn btn-ghost">↻ Refresh On-Chain</button>
+        <button id="btn-refresh" class="btn btn-ghost">Refresh On-Chain</button>
       </div>
     </header>
 
@@ -62,20 +64,20 @@
     <section class="two-col">
       <div class="card">
         <div class="card-head">
-          <h2>⚡ Live x402 Paid API &amp; Attack Lab</h2>
+          <h2>Live x402 Paid API &amp; Attack Lab</h2>
           <span class="tag">Real Stellar Testnet RPC</span>
         </div>
         <p class="muted">Test how OrbitGuard lets an autonomous AI agent pay approved HTTP 402 (<code>x402</code>) APIs while blocking prompt-injection drains and unapproved merchants at the Soroban contract layer.</p>
 
         <div class="action-grid">
           <button id="btn-x402" class="btn btn-primary">
-            ▶ Run Live x402 Agent Flow (1.0 XLM)
+            Run Live x402 Agent Flow (1.0 XLM)
           </button>
           <button id="btn-attack-rogue" class="btn btn-warn">
-            🛡 Simulate Rogue Merchant Drain (Error #4)
+            Simulate Rogue Merchant Drain (Error #4)
           </button>
           <button id="btn-attack-limit" class="btn btn-warn">
-            🛡 Simulate Prompt-Injection 10 XLM Drain (Error #5)
+            Simulate Prompt-Injection 10 XLM Drain (Error #5)
           </button>
         </div>
 
@@ -95,7 +97,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>🏗️ Soroban Storage &amp; Guardrail Architecture</h2>
+          <h2>Soroban Storage &amp; Guardrail Architecture</h2>
           <span class="tag">3-Tier TTL</span>
         </div>
         <div class="tier-list">
@@ -130,7 +132,7 @@
     <section class="two-col">
       <div class="card">
         <div class="card-head">
-          <h2>🧾 Live Immutable On-Chain Receipts</h2>
+          <h2>Live Immutable On-Chain Receipts</h2>
           <span class="tag" id="receipt-count-tag">0 receipts</span>
         </div>
         <div id="receipts-table" class="table-wrap">Loading…</div>
@@ -138,7 +140,7 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>🔗 Verified Testnet Deployment &amp; Proof TXs</h2>
+          <h2>Verified Testnet Deployment &amp; Proof TXs</h2>
           <span class="tag">Stellar Expert</span>
         </div>
         <div id="tx-list" class="tx-list">Loading…</div>

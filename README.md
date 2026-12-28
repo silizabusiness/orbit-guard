@@ -5,6 +5,7 @@ Policy-enforced treasury vault and HTTP 402 (`x402`) payment guardrail for auton
 - **Live Testnet Console (GitHub Pages):** https://silizabusiness.github.io/orbit-guard/
 - **Deployed Contract (Stellar Testnet):** [`CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX`](https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
 - **Stellar Lab Inspector:** [Inspect ABI & State](https://lab.stellar.org/r/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
+- **Demo Video (90 s, narrated, 720p):** [orbitguard-demo.mp4 (GitHub Release v1.0.0)](https://github.com/silizabusiness/orbit-guard/releases/download/v1.0.0/orbitguard-demo.mp4)
 
 ---
 
@@ -29,6 +30,19 @@ The public demo at [silizabusiness.github.io/orbit-guard](https://silizabusiness
 ![OrbitGuard Live Console](docs/screenshots/dashboard-live.png)
 
 ![OrbitGuard Red-Team Attack Simulator Blocking Exfiltration](docs/screenshots/redteam-blocked.png)
+
+---
+
+## 60-Second Judge Path
+
+1. Open the [live Testnet console](https://silizabusiness.github.io/orbit-guard/). The header shows the current Testnet ledger; the KPI cards are read live from the contract (balance, 5 XLM per-tx cap, rolling 24h budget, kill-switch state).
+2. Click **1. Prompt-Injection Exfiltration** and **2. Rogue Unapproved API**: the deployed WASM rejects both with `Error #4 (MerchantNotApproved)`.
+3. Click **3. Budget Drain Attempt** (10 XLM to the approved merchant): rejected with `Error #5 (ExceedsPerTxLimit)`.
+4. Click **4. Authorized x402 Micro-Settlement** (1.50 XLM): allowed, `check_payment` returns `true`.
+5. Scroll to **On-Chain x402 Payment Receipts** to see every settled payment, then open any hash under **Verified Testnet Transactions** on Stellar Expert.
+6. For the full HTTP 402 challenge -> settlement -> HTTP 200 loop, run `npm install && npm run demo` and press **Run Live x402 Agent Flow**.
+
+All simulations in the browser are read-only `simulateTransaction` calls: nothing is signed and no funds move.
 
 ---
 
@@ -102,6 +116,21 @@ npm run test:contract
 # Live end-to-end verification against Stellar Testnet RPC
 npm run test:e2e
 ```
+
+---
+
+## Threat Model
+
+| Threat | Without OrbitGuard | With OrbitGuard |
+|---|---|---|
+| Prompt injection redirects a payment to an attacker wallet | Agent key signs the transfer; funds lost | Recipient must be on the persistent allowlist (`Error #4`) |
+| Malicious or buggy tool call requests an oversized payment | Full balance can leave in one ledger | Hard `max_per_tx` ceiling (`Error #5`) |
+| Retry loop / runaway agent drains the treasury over time | Unbounded | Rolling 24h `daily_limit` per UTC day bucket (`Error #6`) plus per-merchant lifetime caps (`Error #7`) |
+| Agent key compromised | Attacker controls the treasury | Owner calls `set_paused(true)` or `rotate_agent()`; worst case is bounded by the remaining daily budget |
+| Owner wants funds back | Depends on agent cooperation | `withdraw()` returns the vault balance to the owner at any time |
+| Paid API cannot tell whether it was paid | Trusts the client's claim | Server verifies the on-chain `PaymentReceipt` (merchant, amount, resource) for the submitted tx hash |
+
+**Out of scope / trust assumptions:** the owner key is trusted and can change policy, pause, rotate the agent and withdraw. The x402 server must check that the receipt's merchant, amount and resource match its own challenge, and must reject replayed transaction hashes. Policy is enforced per vault token (the deployed instance holds native XLM SAC).
 
 ---
 

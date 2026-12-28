@@ -194,14 +194,15 @@
     } catch (err) {
       const ms = Math.round(performance.now() - started);
       const codeStr = err.code !== null && err.code !== undefined ? "Error(Contract, #" + err.code + ")" : "HostError";
+      const meta = err.meta || { name: "SimulationError", detail: String(err.message || err) };
       $("rpc-terminal").innerHTML = [
         '<span class="t-err">[BLOCKED BY SOROBAN CONTRACT] ' + escapeHtml(opts.title) + "</span>",
         '<span class="t-muted">RPC Endpoint    :</span> ' + RPC_URL + " (" + ms + " ms)",
         '<span class="t-muted">Contract Method :</span> OrbitGuard.check_payment()',
         '<span class="t-muted">Target Merchant :</span> ' + escapeHtml(opts.merchant),
         '<span class="t-muted">Attempted Spend :</span> ' + fmtXlm(opts.amountStroops) + " (" + opts.amountStroops + " stroops)",
-        '<span class="t-muted">Host Rejection  :</span> <span class="t-err">' + codeStr + " — " + escapeHtml(err.meta.name) + "</span>",
-        '<span class="t-muted">Policy Reason   :</span> ' + escapeHtml(err.meta.detail),
+        '<span class="t-muted">Host Rejection  :</span> <span class="t-err">' + codeStr + " — " + escapeHtml(meta.name) + "</span>",
+        '<span class="t-muted">Policy Reason   :</span> ' + escapeHtml(meta.detail),
         '<span class="t-muted">Funds Moved     :</span> 0 stroops (atomic revert before SAC transfer)',
       ].join("\n");
     }
@@ -243,10 +244,26 @@
     })
   );
 
+  function isStellarAccount(addr) {
+    try {
+      return StellarSdk.StrKey.isValidEd25519PublicKey(addr);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showInputError(msg) {
+    $("rpc-terminal").innerHTML = '<span class="t-err">[INPUT ERROR]</span> ' + escapeHtml(msg);
+  }
+
   $("btn-custom-sim").addEventListener("click", () => {
     const merchant = $("sim-merchant").value.trim();
     const xlm = Number($("sim-amount").value || 0);
-    if (!merchant || xlm <= 0) return;
+    if (!merchant) return showInputError("Enter a merchant address (G...).");
+    if (!isStellarAccount(merchant)) {
+      return showInputError("\"" + merchant.slice(0, 24) + "\" is not a valid Stellar account address (G..., 56 characters).");
+    }
+    if (!Number.isFinite(xlm) || xlm <= 0) return showInputError("Enter an amount greater than 0 XLM.");
     runScenario({
       title: "Custom Policy Simulation (" + xlm.toFixed(2) + " XLM)",
       merchant,

@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://silizabusiness.github.io/orbit-guard/"><img src="https://img.shields.io/badge/%E2%96%B6%20Live%20demo-Open%20the%20console-0ea5e9?style=for-the-badge" alt="Live demo" height="34" /></a>
   &nbsp;
-  <a href="VIDEO_URL_PENDING"><img src="https://img.shields.io/badge/%E2%96%B6%20Video-Watch%20the%20demo-ef4444?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video" height="34" /></a>
+  <a href="https://github.com/silizabusiness/orbit-guard/releases/download/v2.0.0/orbitguard-demo-v2.mp4"><img src="https://img.shields.io/badge/%E2%96%B6%20Video-Watch%20the%20demo-ef4444?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video" height="34" /></a>
   &nbsp;
   <a href="https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX"><img src="https://img.shields.io/badge/%E2%9B%93%20Contract-Stellar%20Expert-10b981?style=for-the-badge" alt="Contract on Stellar Expert" height="34" /></a>
 </p>
@@ -25,7 +25,7 @@
 | 3 | Contract deployed with `__constructor` (5 XLM per-tx cap, 15 XLM daily budget) | [Deploy tx `b9b1b252…`](https://stellar.expert/explorer/testnet/tx/b9b1b252c8bf5d8d320669a0c3298f3580f70188f9e0eb32828a1acb914915aa) |
 | 4 | Agent pays 1.5 XLM to the approved x402 merchant through `agent_pay` | [Agent pay tx `9c7f31cc…`](https://stellar.expert/explorer/testnet/tx/9c7f31cc83f7fec8700483f00d6648678a1c531e63548bcfaa05a2c46d1b9c7f) |
 | 5 | Live end-to-end x402 settlement: HTTP 402 → Soroban `agent_pay` → HTTP 200 | [Settlement tx `90bb2742…`](https://stellar.expert/explorer/testnet/tx/90bb2742083fc471a5ae0395265dcf6cdff4ed3dce90652fdd218f78cdfec84e) |
-| 6 | Watch the full walkthrough (under 2 minutes) | [Demo video](VIDEO_URL_PENDING) |
+| 6 | Watch the full walkthrough (under 2 minutes) | [Demo video](https://github.com/silizabusiness/orbit-guard/releases/download/v2.0.0/orbitguard-demo-v2.mp4) |
 
 <p align="center">
 [![Live Console](https://img.shields.io/badge/Live%20Console-GitHub%20Pages-0ea5e9?style=flat-square)](https://silizabusiness.github.io/orbit-guard/)

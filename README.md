@@ -1,5 +1,33 @@
-# OrbitGuard v2.0
+<p align="center">
+  <img src="./docs/profile/orbitguard-banner.png" alt="OrbitGuard by silizabusiness — policy-enforced treasury guardrails for autonomous agents paying over HTTP 402" width="100%" />
+</p>
 
+# OrbitGuard by silizabusiness
+
+**An AI agent holding a funded key is one prompt injection away from an empty treasury. OrbitGuard enforces spending caps, a merchant allowlist and a kill-switch inside a Soroban contract, so the drain reverts on-chain before a single stroop moves — live on Stellar Testnet, with every transaction publicly verifiable.**
+
+<p align="center">
+  <a href="https://silizabusiness.github.io/orbit-guard/"><img src="https://img.shields.io/badge/%E2%96%B6%20Live%20demo-Open%20the%20console-0ea5e9?style=for-the-badge" alt="Live demo" height="34" /></a>
+  &nbsp;
+  <a href="VIDEO_URL_PENDING"><img src="https://img.shields.io/badge/%E2%96%B6%20Video-Watch%20the%20demo-ef4444?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video" height="34" /></a>
+  &nbsp;
+  <a href="https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX"><img src="https://img.shields.io/badge/%E2%9B%93%20Contract-Stellar%20Expert-10b981?style=for-the-badge" alt="Contract on Stellar Expert" height="34" /></a>
+</p>
+
+<sub>**OrbitGuard by silizabusiness** — repository [`silizabusiness/orbit-guard`](https://github.com/silizabusiness/orbit-guard), built by Pau Pérez for *Stellar Hacks: Full Orbit*. Not affiliated with other projects that share the name “OrbitGuard”.</sub>
+
+### Verify in 30 seconds
+
+| # | Check | Proof |
+|---|---|---|
+| 1 | Open the live console and run **1. Unapproved Merchant** or **2. Single-TX Spend Cap** in the red-team panel: the deployed contract rejects the payment | [Live demo](https://silizabusiness.github.io/orbit-guard/) |
+| 2 | The Soroban policy vault is deployed on Stellar Testnet (Protocol 30) | [Contract `CDBSWS…MXCX`](https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX) |
+| 3 | Contract deployed with `__constructor` (5 XLM per-tx cap, 15 XLM daily budget) | [Deploy tx `b9b1b252…`](https://stellar.expert/explorer/testnet/tx/b9b1b252c8bf5d8d320669a0c3298f3580f70188f9e0eb32828a1acb914915aa) |
+| 4 | Agent pays 1.5 XLM to the approved x402 merchant through `agent_pay` | [Agent pay tx `9c7f31cc…`](https://stellar.expert/explorer/testnet/tx/9c7f31cc83f7fec8700483f00d6648678a1c531e63548bcfaa05a2c46d1b9c7f) |
+| 5 | Live end-to-end x402 settlement: HTTP 402 → Soroban `agent_pay` → HTTP 200 | [Settlement tx `90bb2742…`](https://stellar.expert/explorer/testnet/tx/90bb2742083fc471a5ae0395265dcf6cdff4ed3dce90652fdd218f78cdfec84e) |
+| 6 | Watch the full walkthrough (under 2 minutes) | [Demo video](VIDEO_URL_PENDING) |
+
+<p align="center">
 [![Live Console](https://img.shields.io/badge/Live%20Console-GitHub%20Pages-0ea5e9?style=flat-square)](https://silizabusiness.github.io/orbit-guard/)
 [![Stellar Testnet](https://img.shields.io/badge/Stellar%20Testnet-Protocol%2030-10b981?style=flat-square)](https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
 [![Contract Tests](https://img.shields.io/badge/Soroban%20Tests-14%2F14%20Passing-10b981?style=flat-square)](#run-test-suites)
@@ -11,6 +39,7 @@
 - **Live Interactive Console:** [https://silizabusiness.github.io/orbit-guard/](https://silizabusiness.github.io/orbit-guard/)
 - **Deployed Soroban Contract (Testnet):** [`CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX`](https://stellar.expert/explorer/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX) · [Stellar Lab](https://lab.stellar.org/r/testnet/contract/CDBSWS7X4LQAVGOY2VNW6J2GUBINHVTTE6SPOUNO54GYKSLGAQN3MXCX)
 - **Pitch Deck (PDF):** [`docs/profile/orbitguard-pitch-deck.pdf`](./docs/profile/orbitguard-pitch-deck.pdf)
+</p>
 
 ---
 
